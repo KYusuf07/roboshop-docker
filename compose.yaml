@@ -1,0 +1,83 @@
+services:
+  mongodb:
+    image: mongodb:1.0.0 # docker build -t mongodb:1.0.0 .
+    build: ./mongodb # Dockerfile exists in this root folder ./mongodb
+    container_name: mongodb # --name mongodb
+  catalogue:
+    build: ./catalogue
+    image: catalogue:1.0.0
+    container_name: catalogue
+    depends_on:
+    - mongodb
+  redis:
+    container_name: redis
+    image: redis:7.4.12
+  user:
+    image: user:1.0.0
+    build: ./user
+    container_name: user
+    depends_on:
+    - redis
+    - mongodb
+  cart:
+    build: ./cart
+    image: cart:1.0.0
+    container_name: cart
+    environment:
+      REDIS_HOST: "redis"
+      CATALOGUE_HOST: "catalogue"
+      CATALOGUE_PORT: "8080"
+  mysql:
+    build: ./mysql
+    image: mysql:1.0.0
+    container_name: mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: "RoboShop@1"
+  shipping:
+    build: ./shipping
+    container_name: shipping
+    image: shipping:1.0.0
+    environment:
+      CART_ENDPOINT: "cart:8080"
+      DB_HOST: "mysql"
+      DB_USER: "shipping"
+      DB_PASSWORD: "RoboShop@1"
+    depends_on:
+    - mysql
+  rabbitmq:
+    image: rabbitmq:3.13
+    container_name: rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: roboshop
+      RABBITMQ_DEFAULT_PASS: roboshop123
+  payment:
+    image: payment:1.0.0
+    container_name: payment
+    build: ./payment
+    environment:
+      CART_HOST: "cart"
+      CART_PORT: "8080"
+      USER_HOST: "user"
+      USER_PORT: "8080"
+      AMQP_HOST: "rabbitmq"
+      AMQP_USER: "roboshop"
+      AMQP_PASS: "roboshop123"
+    depends_on:
+    - rabbitmq
+  frontend:
+    image: frontend:1.0.0
+    container_name: frontend
+    build: ./frontend
+    ports: # -p 80:80
+    - "80:80"
+    depends_on:
+    - catalogue
+    - user
+    - cart
+    - shipping
+    - payment
+# docker network create roboshop
+networks:
+  default:
+    driver: bridge
+    name: roboshop
