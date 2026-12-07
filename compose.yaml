@@ -75,7 +75,7 @@ services:
     - user
     - cart
     - shipping
-  #   - payment
+    - payment
 # docker network create roboshop
 networks:
   default:
