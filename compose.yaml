@@ -19,14 +19,14 @@ services:
     depends_on:
     - redis
     - mongodb
-#   cart:
-#     build: ./cart
-#     image: cart:1.0.0
-#     container_name: cart
-#     environment:
-#       REDIS_HOST: "redis"
-#       CATALOGUE_HOST: "catalogue"
-#       CATALOGUE_PORT: "8080"
+  cart:
+    build: ./cart
+    image: cart:1.0.0
+    container_name: cart
+    environment:
+      REDIS_HOST: "redis"
+      CATALOGUE_HOST: "catalogue"
+      CATALOGUE_PORT: "8080"
 #   mysql:
 #     build: ./mysql
 #     image: mysql:1.0.0
