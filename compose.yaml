@@ -44,12 +44,12 @@ services:
       DB_PASSWORD: "RoboShop@1"
     depends_on:
     - mysql
-  # rabbitmq:
-  #   image: rabbitmq:3.13
-  #   container_name: rabbitmq
-  #   environment:
-  #     RABBITMQ_DEFAULT_USER: roboshop
-  #     RABBITMQ_DEFAULT_PASS: roboshop123
+  rabbitmq:
+    image: rabbitmq:3.13
+    container_name: rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: roboshop
+      RABBITMQ_DEFAULT_PASS: roboshop123
   payment:
     image: payment:1.0.0
     container_name: payment
