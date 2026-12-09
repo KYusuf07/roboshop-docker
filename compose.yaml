@@ -77,6 +77,16 @@ services:
       AMQP_PASS: "roboshop123"
     depends_on:
     - rabbitmq
+  dispatch:
+    image: joindevops/dispatch:1.0.0
+    container_name: dispatch
+    build: ./dispatch
+    environment:
+      AMQP_HOST: "rabbitmq"
+      AMQP_USER: "roboshop"
+      AMQP_PASS: "roboshop123"
+    depends_on:
+      - rabbitmq
   frontend:
     image: joindevops/frontend:1.0.0 # docker build -t joindevops/frontend:1.0.0 .
     container_name: frontend
