@@ -8,6 +8,7 @@ import promClient from 'prom-client';
 const PORT = process.env.CATALOGUE_SERVER_PORT || 8080;
 const MONGO_URL = process.env.MONGO_URL || 'mongodb://mongodb:27017/catalogue';
 // optional artificial delay (ms) on product lookups, handy for latency demos
+//TEsting docker layers
 const GO_SLOW = Number(process.env.GO_SLOW || 0);
 
 const logger = pino({
