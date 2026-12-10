@@ -1,13 +1,13 @@
 services:
   mongodb:
-    image: joindevops/mongodb:1.0.0 # docker build -t mongodb:1.0.0 .
+    image: yusufkatike/mongodb:1.0.0 # docker build -t mongodb:1.0.0 .
     build: ./mongodb # Dockerfile exists in this root folder ./mongodb
     container_name: mongodb # --name mongodb
     volumes:
     - mongodb-data:/data/db
   catalogue:
     build: ./catalogue
-    image: joindevops/catalogue:1.0.0
+    image: yusufkatike/catalogue:1.0.0
     container_name: catalogue
     environment:
       MONGO_URL: mongodb://mongodb:27017/catalogue
@@ -19,7 +19,7 @@ services:
     volumes:
     - redis-data:/data
   user:
-    image: joindevops/user:1.0.0
+    image: yusufkatike/user:1.0.0
     build: ./user
     container_name: user
     environment:
@@ -30,7 +30,7 @@ services:
     - mongodb
   cart:
     build: ./cart
-    image: joindevops/cart:1.0.0
+    image: yusufkatike/cart:1.0.0
     container_name: cart
     environment:
       REDIS_HOST: "redis"
@@ -38,7 +38,7 @@ services:
       CATALOGUE_PORT: "8080"
   mysql:
     build: ./mysql
-    image: joindevops/mysql:1.0.0
+    image: yusufkatike/mysql:1.0.0
     container_name: mysql
     environment:
       MYSQL_ROOT_PASSWORD: "RoboShop@1"
@@ -47,7 +47,7 @@ services:
   shipping:
     build: ./shipping
     container_name: shipping
-    image: joindevops/shipping:1.0.0
+    image: yusufkatike/shipping:1.0.0
     environment:
       CART_ENDPOINT: "cart:8080"
       DB_HOST: "mysql"
@@ -74,7 +74,7 @@ services:
   #   volumes:
   #   - rabbitmq-data:/var/lib/rabbitmq
   payment:
-    image: joindevops/payment:1.0.0
+    image: yusufkatike/payment:1.0.0
     container_name: payment
     build: ./payment
     environment:
@@ -88,7 +88,7 @@ services:
     depends_on:
     - rabbitmq
   dispatch:
-    image: joindevops/dispatch:1.0.0
+    image: yusufkatike/dispatch:1.0.0
     container_name: dispatch
     build: ./dispatch
     environment:
@@ -98,7 +98,7 @@ services:
     depends_on:
       - rabbitmq  
   frontend:
-    image: joindevops/frontend:1.0.0 # docker build -t joindevops/frontend:1.0.0 .
+    image: yusufkatike/frontend:1.0.0 # docker build -t yusufkatike/frontend:1.0.0 .
     container_name: frontend
     build: ./frontend
     ports: # -p 80:80
